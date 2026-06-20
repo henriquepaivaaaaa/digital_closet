@@ -8,22 +8,28 @@ from database import add_item_closet, insert_image_item, remove_item_closet, rem
 
 app = Flask(__name__)
 
+@app.route("/")
+def get_items():
 
-@app.route("/add_item", methods = ["POST"])
+
+@app.route("/item", methods = ["POST"])
 def add_item():
     try:
         #category, name, purchase_price, purhcased_date
         CATEGORIES = ["Shoes", "Hoodies/Sweaters", "T-shirts", "Jackets", "Pants/Shorts", "Headwear", "Accessories", "Other"]
 
-        category = request.form.getlist("category")
+        category = request.form.get("category")
         name = request.form.getlist("name")
-        purchase_price = request.form.getlist("purchase_price")
-        purchased_data = request.form.getlist("purchased_data")
+        purchase_price = request.form.get("purchase_price")
+        purchased_data = request.form.get("purchased_date")
         images = request.files.getlist("images") #recebo lista de imagens, através de um ciclo for guardo as numa pasta local
         #depois dou append desses image paths para uma lista e faço insert_image_item
-
+        
+        if category not in CATEGORIES:
+            raise ValueError("Incorrect category")
     
         item = Item(category, name, purchase_price, purchased_data)
+        
         add_item_closet(item)
         
         item_id = get_item_id(item)
@@ -36,3 +42,42 @@ def add_item():
     except Exception as e:
         raise ValueError(f"Could not insert item due to Error : {e}")
     
+@app.route("/item/<item_id>", methods = ["DELETE"])
+def delete_item(item_id):
+    remove_item_closet(item_id)
+    
+
+#Edit item
+@app.route("/item/<item_id>", methods = ["PUT"])
+def edit_item():
+    
+    CATEGORIES = ["Shoes", "Hoodies/Sweaters", "T-shirts", "Jackets", "Pants/Shorts", "Headwear", "Accessories", "Other"]
+
+    category = request.form.get("category")
+    name = request.form.get("name")
+    purchase_price = request.form.get("purchase_price")
+    purchased_data = request.form.get("purchased_date")
+    updated_item = Item(category, name, purchase_price, purchased_data)
+    
+    if category not in CATEGORIES:
+        raise ValueError("Incorrect category")
+
+    edit_item_closet(item_id, updated_item)
+
+
+#Select items from a specific category
+@app.route("/category/<category>")
+
+
+
+#Select single item to see details
+@app.route("/item/<id>")
+
+
+
+#Add image
+@app.route("/item/<id>/image", methods = ["POST"])
+
+
+#delete image
+@app.route("/item/<id>/image", methods = ["DELETE"])
