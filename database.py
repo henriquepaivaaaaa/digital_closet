@@ -1,4 +1,5 @@
 import sqlite3
+import os
 
 database = "digital_closet.db"
 
@@ -15,7 +16,9 @@ CATEGORIES = ["Shoes", "Hoodies/Sweaters", "T-shirts", "Jackets", "Pants/Shorts"
 #### database connection ####
 
 def get_connection():
-    return sqlite3.connect(database)
+    con = sqlite3.connect(database)
+    con.row_factory = sqlite3.Row 
+    return con
 
 #############################
 
@@ -46,7 +49,7 @@ def add_item_closet(item):
         curs = con.cursor()
         curs.execute("INSERT INTO items (category, name, purchase_price, purchased_date) VALUES (?,?,?,?)", (item.category, item.name, item.purchase_price, item.purchased_date))
 
-    return curs.lastrowid
+        return curs.lastrowid
 
 def insert_image_item(item_id, image_path):
     with get_connection() as con:
@@ -57,16 +60,35 @@ def insert_image_item(item_id, image_path):
 def remove_item_closet(item_id:int):
     with get_connection() as con:
         curs = con.cursor()
+        curs.execute("SELECT image_path FROM images WHERE item_id=?", (item_id,))
+        images = curs.fetchall()
+
+
         curs.execute("DELETE FROM items WHERE id=?",(item_id,))
         curs.execute("DELETE FROM images WHERE item_id=?",(item_id,))
+    for image in images:
+        if os.path.exists(image["image_path"]):
+            os.remove(image["image_path"])
 
     return "Item successfuly removed!"
 
-def remove_image_item(item_id:int, image_id:int):
+def remove_image_item(image_id:int):
     with get_connection() as con:
         curs = con.cursor()
-        curs.execute("DELETE FROM images WHERE item_id=? AND id=?", (item_id, image_id))
+        
+        curs.execute("SELECT image_path FROM images WHERE id=?", (image_id,))
+        row = curs.fetchone()
 
+        if row is None:
+            raise ValueError("Image Not found")
+        
+        image_path = row["image_path"]
+        
+        
+        curs.execute("DELETE FROM images WHERE id=?", (image_id,))
+
+    if os.path.exists(image_path):
+        os.remove(image_path)
 
 
 def edit_item_closet(item_id:int, updated_item):
@@ -105,7 +127,7 @@ def get_item(item_id:int):
 def get_item_images(item_id:int):
     with get_connection() as con:
         curs = con.cursor()
-        curs.execute("SELECT image_path FROM images WHERE item_id=?",(item_id,))
+        curs.execute("SELECT id, image_path FROM images WHERE item_id=?",(item_id,))
 
         return curs.fetchall()
 
@@ -150,3 +172,4 @@ def get_category_items_with_images(item_category:str):
 
 
         return curs.fetchall()
+
