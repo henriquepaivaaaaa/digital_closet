@@ -82,6 +82,7 @@ def delete_item(item_id):
 @app.route("/item/<item_id>", methods = ["PUT"])
 def edit_item(item_id):
     try:
+        
         CATEGORIES = ["Shoes", "Hoodies/Sweaters", "T-shirts", "Jackets", "Pants/Shorts", "Headwear", "Accessories", "Other"]
 
         category = request.form.get("category")
@@ -173,3 +174,4 @@ def image_erase(image_id):
     
     except Exception as e:
         return f"Error: {e}", 400
+    
