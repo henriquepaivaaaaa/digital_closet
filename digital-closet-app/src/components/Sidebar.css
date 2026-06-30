@@ -1,0 +1,14 @@
+.logo {
+    display: flex;
+    align-items: left;
+    cursor: pointer;
+    font-size: 20px;
+    font-weight: bold;
+    
+}
+
+.sidebar {
+    background-color: black;
+    display: flex;
+    padding: 0px;
+}

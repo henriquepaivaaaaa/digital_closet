@@ -11,24 +11,25 @@ import Accessories from "./pages/Accessories";
 import Other from "./pages/Other";
 
 import "./App.css";
-import Navbar from "./components/Navbar";
+import Sidebar from "./components/Sidebar";
+
 
 function App () {
   return (
     <BrowserRouter>
       
-      <Navbar />
+      <Sidebar />
       
       <Routes>
-        <Route path = "/Home" element={<Home />} />
-        <Route path = "/Tshirts" element={<Tshirts />} />
-        <Route path = "/Hoodies" element={<Hoodies />} />
-        <Route path = "/Jackets" element={<Jackets />} />
-        <Route path = "/Pants" element={<Pants />} />
-        <Route path = "/Shoes" element={<Shoes />} />
-        <Route path = "/Headwear" element={<Headwear />} />
-        <Route path = "/Accessories" element={<Accessories />} />
-        <Route path = "/Other" element={<Other />} />
+        <Route path = "/home" element={<Home />} />
+        <Route path = "/tshirts" element={<Tshirts />} />
+        <Route path = "/hoodies" element={<Hoodies />} />
+        <Route path = "/jackets" element={<Jackets />} />
+        <Route path = "/pants" element={<Pants />} />
+        <Route path = "/shoes" element={<Shoes />} />
+        <Route path = "/headwear" element={<Headwear />} />
+        <Route path = "/accessories" element={<Accessories />} />
+        <Route path = "/other" element={<Other />} />
 
       </Routes> 
     </BrowserRouter>
