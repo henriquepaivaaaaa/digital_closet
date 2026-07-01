@@ -182,3 +182,18 @@
     border-right-color: var(--border);
   }
 }
+
+.applayout {
+  display: flex;
+  min-height: 100vh;
+
+}
+
+.headers {
+  margin-top:50px;
+  margin-left:25px;
+  font-size: 40px;
+  font-weight: bold;
+  font-family: "Inter", sans-serif;
+}
+

@@ -1,5 +1,5 @@
 function Pants () {
-    return(<h1>Pants/Shorts</h1>);
+    return(<h1 className="headers">Pants/Shorts</h1>);
 }
 
 export default Pants;

@@ -17,21 +17,24 @@ import Sidebar from "./components/Sidebar";
 function App () {
   return (
     <BrowserRouter>
+      <div className="applayout">
+        <Sidebar />
+        <main>
+          <Routes>
+            <Route path = "/home" element={<Home />} />
+            <Route path = "/tshirts" element={<Tshirts />} />
+            <Route path = "/hoodies" element={<Hoodies />} />
+            <Route path = "/jackets" element={<Jackets />} />
+            <Route path = "/pants" element={<Pants />} />
+            <Route path = "/shoes" element={<Shoes />} />
+            <Route path = "/headwear" element={<Headwear />} />
+            <Route path = "/accessories" element={<Accessories />} />
+            <Route path = "/other" element={<Other />} />
+          </Routes> 
+        </main>
+        
+      </div>
       
-      <Sidebar />
-      
-      <Routes>
-        <Route path = "/home" element={<Home />} />
-        <Route path = "/tshirts" element={<Tshirts />} />
-        <Route path = "/hoodies" element={<Hoodies />} />
-        <Route path = "/jackets" element={<Jackets />} />
-        <Route path = "/pants" element={<Pants />} />
-        <Route path = "/shoes" element={<Shoes />} />
-        <Route path = "/headwear" element={<Headwear />} />
-        <Route path = "/accessories" element={<Accessories />} />
-        <Route path = "/other" element={<Other />} />
-
-      </Routes> 
     </BrowserRouter>
   );
 }

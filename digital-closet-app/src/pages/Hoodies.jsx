@@ -1,5 +1,5 @@
 function Hoodies() {
-    return( <h1>Hoodies/Sweaters</h1>);
+    return( <h1 className="headers">Hoodies/Sweaters</h1>);
 
 }
 
