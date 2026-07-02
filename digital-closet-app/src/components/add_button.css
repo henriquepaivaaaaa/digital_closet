@@ -1,0 +1,32 @@
+.add_item {
+    border-style: dashed;
+    border-color:rgb(181, 173, 172);;
+    border-width: 2px;
+    border-radius: 4px;
+    color: black;
+    padding-top: 90px;
+    padding-bottom: 90px;
+    padding-right: 80px;
+    padding-left: 80px; 
+    margin-left: 25px;
+    margin-top: 15px;
+    cursor: pointer;
+    background-color: transparent;
+    transition: background-color, border-color 0.2s;
+
+}
+
+.add_item:hover {
+    background-color: rgb(242, 242, 240);
+
+}
+
+.add_icon {
+    font-size: 40px;
+    
+}
+
+.additem_text {
+    font-family: "Inter", sans-serif;
+    font-weight: bold;
+}
