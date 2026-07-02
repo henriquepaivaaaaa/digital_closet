@@ -12,6 +12,7 @@ import Other from "./pages/Other";
 
 import "./App.css";
 import Sidebar from "./components/Sidebar";
+import AddButton from "./components/add_button";
 
 
 function App () {
@@ -19,6 +20,7 @@ function App () {
     <BrowserRouter>
       <div className="applayout">
         <Sidebar />
+        
         <main>
           <Routes>
             <Route path = "/home" element={<Home />} />
@@ -32,7 +34,6 @@ function App () {
             <Route path = "/other" element={<Other />} />
           </Routes> 
         </main>
-        
       </div>
       
     </BrowserRouter>

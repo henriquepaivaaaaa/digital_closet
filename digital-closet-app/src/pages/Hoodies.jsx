@@ -1,5 +1,27 @@
+import AddButton from "../components/add_button";
+import AddItemModal from "../components/AddItemModal"
+import { useState } from "react"
+
+
 function Hoodies() {
-    return( <h1 className="headers">Hoodies/Sweaters</h1>);
+    
+    const [showModel, setShowModal] = useState(false);
+    
+    return(
+        <>
+            <h1 className="headers">Hoodies/Sweaters</h1>
+            <div className="items-grid">
+                <AddButton onClick={() => setShowModal(true)}/>
+            </div>
+            
+            {showModel && (
+                <AddItemModal
+                    onClose={() => setShowModal(false)}
+                />
+            )}
+
+        </>
+    );
 
 }
 
