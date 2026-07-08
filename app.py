@@ -3,7 +3,7 @@ from lib import Item
 from flask_cors import CORS
 from datetime import datetime
 import sys
-from database import get_recent_activity, get_collection_insights, get_connection, add_item_closet, insert_image_item, remove_item_closet, remove_image_item, edit_item_closet, edit_image_item, search_item, get_item, get_item_images, get_all_items, get_category_items, get_all_items_with_images, get_category_items_with_images, get_dashboard_stats, get_recent_items, get_brand_counts, get_brand_items, get_most_expensive_item, get_favorite_brand, get_newest_purchase, get_oldest_purchase
+from database import get_recent_activity, get_collection_insights, get_connection, add_item_closet, insert_image_item, remove_item_closet, remove_image_item, edit_item_closet, edit_image_item, search_item, get_item, get_item_images, get_all_items, get_category_items, get_all_items_with_images, get_category_items_with_images, get_dashboard_stats, get_recent_items, get_brand_counts, get_brand_items, get_most_expensive_item, get_favorite_brand, get_newest_purchase, get_oldest_purchase, set_item_favorite, get_favorite_items_with_images
 import os
 import uuid
 import re
@@ -113,6 +113,34 @@ def edit_item(item_id):
     
     except Exception as e:
         return f"Error: {e}", 400
+
+#Toggle / set an item's favorite status
+@app.route("/item/<item_id>/favorite", methods = ["PUT"])
+def toggle_favorite(item_id):
+    try:
+        data = request.get_json(silent=True) or {}
+        favorite = data.get("favorite")
+
+        if favorite is None:
+            raise ValueError("Missing 'favorite' value in request body")
+
+        set_item_favorite(item_id, bool(favorite))
+
+        return {"message": "Favorite updated!", "favorite": bool(favorite)}
+
+    except Exception as e:
+        return {"error": str(e)}, 400
+
+#Get all favorited items
+@app.route("/favorites")
+def favorites():
+    try:
+        items = get_favorite_items_with_images()
+
+        return {"items": [dict(item) for item in items]}
+
+    except Exception as e:
+        return {"error": str(e)}, 400
 
 #Select items from a specific category
 @app.route("/category/<path:category>")

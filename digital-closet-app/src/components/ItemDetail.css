@@ -198,6 +198,7 @@
 }
 
 .detail_back,
+.detail_edit,
 .detail_delete {
     flex: 1;
     padding: 12px 20px;
@@ -214,6 +215,16 @@
 
 .detail_back:hover {
     background: rgb(245,245,245);
+}
+
+.detail_edit {
+    border: 1px solid #D1D5DB;
+    background: black;
+    color: white;
+}
+
+.detail_edit:hover {
+    background: #222;
 }
 
 .detail_delete {

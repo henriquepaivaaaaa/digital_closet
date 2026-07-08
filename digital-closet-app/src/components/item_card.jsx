@@ -20,22 +20,57 @@ function formatPrice(price) {
 
 function ItemCard({ item, onToggleFavorite }) {
     const [liked, setLiked] = useState(Boolean(item.favorite));
+    const [saving, setSaving] = useState(false);
     const navigate = useNavigate();
 
-    const handleLike = (e) => {
-        e.stopPropagation();
-        setLiked((prev) => !prev);
-        onToggleFavorite?.(item.id, !liked);
+    const handleLike = async (e) => {
+        e.stopPropagation(); // don't trigger the card's navigation
+        if (saving) return;
+
+        const nextState = !liked;
+        setSaving(true);
+
+        try {
+            const res = await fetch(`${API_BASE}/item/${item.id}/favorite`, {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ favorite: nextState }),
+            });
+
+            if (!res.ok) throw new Error(await res.text());
+
+            setLiked(nextState);
+            onToggleFavorite?.(item.id, nextState);
+        } catch (err) {
+            alert(err.message);
+        } finally {
+            setSaving(false);
+        }
     };
 
-    const handleOpen = () => navigate(`/item/${item.id}`);
-    const handleKeyOpen = (e) => { if (e.key === "Enter" || e.key === " ") handleOpen(); };
+    const handleOpen = () => {
+        navigate(`/item/${item.id}`);
+    };
+
+    const handleKeyOpen = (e) => {
+        if (e.key === "Enter" || e.key === " ") handleOpen();
+    };
 
     return (
-        <div className="item_card" onClick={handleOpen} onKeyDown={handleKeyOpen} role="button" tabIndex={0}>
+        <div
+            className="item_card"
+            onClick={handleOpen}
+            onKeyDown={handleKeyOpen}
+            role="button"
+            tabIndex={0}
+        >
             <div className="item_card_image_wrap">
                 {item.image_path ? (
-                    <img className="item_card_image" src={`${API_BASE}/${item.image_path}`} alt={item.name} />
+                    <img
+                        className="item_card_image"
+                        src={`${API_BASE}/${item.image_path}`}
+                        alt={item.name}
+                    />
                 ) : (
                     <div className="item_card_placeholder">No Image</div>
                 )}

@@ -4,6 +4,7 @@ import { TfiHeadphone } from "react-icons/tfi"
 import { SlArrowLeftCircle } from "react-icons/sl";
 import { SiHomeassistantcommunitystore } from "react-icons/si"
 import { GiClosedDoors } from "react-icons/gi";
+import { IoHeartOutline } from "react-icons/io5";
 
 
 import "./Sidebar.css"
@@ -30,6 +31,10 @@ function Sidebar({ open, setOpen }) {
                 <Link className="side_button" to="/closet">
                     <GiClosedDoors className="icon" />
                     <span className="text">Closet</span>
+                </Link>
+                <Link className="side_button" to="/favorites">
+                    <IoHeartOutline className="icon" />
+                    <span className="text">Favorites</span>
                 </Link>
                 <Link className="side_button" to="/tshirts">
                     <GiPoloShirt className="icon" />

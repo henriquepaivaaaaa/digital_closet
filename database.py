@@ -17,7 +17,7 @@ def get_connection():
 def create_table():
     with get_connection() as con:
         curs = con.cursor()
-        curs.execute("CREATE TABLE IF NOT EXISTS items (id INTEGER PRIMARY KEY AUTOINCREMENT, category TEXT, name TEXT, brand TEXT, size TEXT, purchase_price REAL, purchased_date DATE, created_at TEXT)")
+        curs.execute("CREATE TABLE IF NOT EXISTS items (id INTEGER PRIMARY KEY AUTOINCREMENT, category TEXT, name TEXT, brand TEXT, size TEXT, purchase_price REAL, purchased_date DATE, created_at TEXT, favorite INTEGER DEFAULT 0)")
 
     print("Table created successfully !")
 
@@ -50,6 +50,20 @@ def migrate_add_size_column():
         except sqlite3.OperationalError:
             print("size column already exists, nothing to do.")
 
+def migrate_add_favorite_column():
+    """
+    Run this once if you already have an items table without a favorite column.
+    Existing rows default to not-favorited (0).
+    """
+    with get_connection() as con:
+        curs = con.cursor()
+        try:
+            curs.execute("ALTER TABLE items ADD COLUMN favorite INTEGER DEFAULT 0")
+            curs.execute("UPDATE items SET favorite = 0 WHERE favorite IS NULL")
+            print("favorite column added!")
+        except sqlite3.OperationalError:
+            print("favorite column already exists, nothing to do.")
+
 def drop_table(table_name):
     ALLOWED_TABLES = ["items", "images"]
 
@@ -67,7 +81,7 @@ def add_item_closet(item):
     created_at = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     with get_connection() as con:
         curs = con.cursor()
-        curs.execute("INSERT INTO items (category, name, brand, size, purchase_price, purchased_date, created_at) VALUES (?,?,?,?,?,?,?)",
+        curs.execute("INSERT INTO items (category, name, brand, size, purchase_price, purchased_date, created_at, favorite) VALUES (?,?,?,?,?,?,?,0)",
                      (item.category, item.name, item.brand, item.size, item.purchase_price, item.purchased_date, created_at))
 
         return curs.lastrowid
@@ -125,6 +139,14 @@ def edit_item_closet(item_id:int, updated_item):
     return "Item successfuly edited!"
 
 
+def set_item_favorite(item_id:int, favorite:bool):
+    with get_connection() as con:
+        curs = con.cursor()
+        curs.execute("UPDATE items SET favorite=? WHERE id=?", (1 if favorite else 0, item_id))
+
+    return "Favorite updated!"
+
+
 def edit_image_item(item_id:int, image_id:int, updated_image):
     with get_connection() as con:
         curs = con.cursor()
@@ -174,7 +196,7 @@ def get_category_items(item_category:str):
 def get_all_items_with_images():
     with get_connection() as con:
         curs = con.cursor()
-        curs.execute("SELECT items.id, items.category, items.name, items.brand, items.size, items.purchase_price, items.purchased_date, items.created_at, images.image_path FROM items LEFT JOIN images ON items.id = images.item_id")
+        curs.execute("SELECT items.id, items.category, items.name, items.brand, items.size, items.purchase_price, items.purchased_date, items.created_at, items.favorite, images.image_path FROM items LEFT JOIN images ON items.id = images.item_id")
 
         return curs.fetchall()
 
@@ -186,11 +208,38 @@ def get_category_items_with_images(item_category:str):
 
     with get_connection() as con:
         curs = con.cursor()
-        curs.execute("SELECT items.id, items.category, items.name, items.brand, items.size, items.purchase_price, items.purchased_date, items.created_at, images.image_path FROM items LEFT JOIN images ON items.id = images.item_id WHERE items.category=?", 
+        curs.execute("SELECT items.id, items.category, items.name, items.brand, items.size, items.purchase_price, items.purchased_date, items.created_at, items.favorite, images.image_path FROM items LEFT JOIN images ON items.id = images.item_id WHERE items.category=?", 
                      (item_category,))
 
         return curs.fetchall()
     
+
+def get_favorite_items_with_images():
+    with get_connection() as con:
+        curs = con.cursor()
+        curs.execute("""
+            SELECT
+                items.id,
+                items.category,
+                items.name,
+                items.brand,
+                items.size,
+                items.purchase_price,
+                items.purchased_date,
+                items.created_at,
+                items.favorite,
+                (
+                    SELECT image_path
+                    FROM images
+                    WHERE images.item_id = items.id
+                    LIMIT 1
+                ) AS image_path
+            FROM items
+            WHERE items.favorite = 1
+            ORDER BY datetime(items.created_at) DESC
+        """)
+
+        return curs.fetchall()
 
 
 def get_brand_items(brand: str):
@@ -206,6 +255,7 @@ def get_brand_items(brand: str):
                    items.purchase_price,
                    items.purchased_date,
                    items.created_at,
+                   items.favorite,
                    images.image_path
             FROM items
             LEFT JOIN images
@@ -248,6 +298,7 @@ def get_recent_items(limit=4):
                 items.purchase_price,
                 items.purchased_date,
                 items.created_at,
+                items.favorite,
 
                 (
                     SELECT image_path
@@ -438,6 +489,6 @@ def get_recent_activity(limit=5):
 
 if __name__ == "__main__":
     try:
-        migrate_add_brand_column()
+        migrate_add_favorite_column()
     except Exception as e:
         sys.exit(f"Error: {e}")

@@ -403,6 +403,14 @@
 
 }
 
+.submit:disabled{
+
+    background:rgb(150,150,150);
+
+    cursor:not-allowed;
+
+}
+
 /* ================= Animations ================= */
 
 @keyframes fadeIn{

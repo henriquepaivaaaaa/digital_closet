@@ -3,6 +3,7 @@ import { useState } from "react";
 
 import Dashboard from "./pages/Dashboard";
 import Closet from "./pages/Closet";
+import Favorites from "./pages/Favorites";
 import Tshirts from "./pages/Tshirts";
 import Hoodies from "./pages/Hoodies";
 import Jackets from "./pages/Jackets";
@@ -34,6 +35,7 @@ function App () {
             <Route path="/dashboard" element={<Dashboard />} />
             
             <Route path = "/closet" element={<Closet />} />
+            <Route path = "/favorites" element={<Favorites />} />
             <Route path = "/tshirts" element={<Tshirts />} />
             <Route path = "/hoodies" element={<Hoodies />} />
             <Route path = "/jackets" element={<Jackets />} />

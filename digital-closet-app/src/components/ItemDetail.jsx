@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { IoChevronBack, IoChevronForward, IoHeart, IoHeartOutline } from "react-icons/io5";
+import EditItemModal from "./EditItemModal";
 import "./ItemDetail.css";
 
 const API_BASE = "http://127.0.0.1:5000";
@@ -15,27 +16,28 @@ function ItemDetail() {
     const [liked, setLiked] = useState(false);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+    const [showEditModal, setShowEditModal] = useState(false);
+
+    const fetchItem = async () => {
+        try {
+            setLoading(true);
+            setError(null);
+
+            const res = await fetch(`${API_BASE}/item/${item_id}`);
+            if (!res.ok) throw new Error(await res.text());
+
+            const data = await res.json();
+            setItem(data.item);
+            setImages(data.images || []);
+            setActiveIndex(0);
+        } catch (err) {
+            setError(err.message);
+        } finally {
+            setLoading(false);
+        }
+    };
 
     useEffect(() => {
-        async function fetchItem() {
-            try {
-                setLoading(true);
-                setError(null);
-
-                const res = await fetch(`${API_BASE}/item/${item_id}`);
-                if (!res.ok) throw new Error(await res.text());
-
-                const data = await res.json();
-                setItem(data.item);
-                setImages(data.images || []);
-                setActiveIndex(0);
-            } catch (err) {
-                setError(err.message);
-            } finally {
-                setLoading(false);
-            }
-        }
-
         fetchItem();
     }, [item_id]);
 
@@ -52,6 +54,11 @@ function ItemDetail() {
         } catch (err) {
             alert(err.message);
         }
+    };
+
+    const handleEditSaved = () => {
+        setShowEditModal(false);
+        fetchItem();
     };
 
     if (loading) return <div className="detail_state">Loading...</div>;
@@ -152,11 +159,21 @@ function ItemDetail() {
 
                         <div className="detail_buttons">
                             <button className="detail_back" onClick={() => navigate(-1)}>← Back</button>
+                            <button className="detail_edit" onClick={() => setShowEditModal(true)}>Edit Item</button>
                             <button className="detail_delete" onClick={handleDelete}>Delete Item</button>
                         </div>
                     </div>
                 </div>
             </div>
+
+            {showEditModal && (
+                <EditItemModal
+                    item={item}
+                    images={images}
+                    onClose={() => setShowEditModal(false)}
+                    onSaved={handleEditSaved}
+                />
+            )}
         </div>
     );
 }
