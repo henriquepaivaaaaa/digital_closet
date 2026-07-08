@@ -1,6 +1,8 @@
 import {BrowserRouter, Routes, Route} from "react-router-dom";
+import { useState } from "react";
 
-import Home from "./pages/Home";
+import Dashboard from "./pages/Dashboard";
+import Closet from "./pages/Closet";
 import Tshirts from "./pages/Tshirts";
 import Hoodies from "./pages/Hoodies";
 import Jackets from "./pages/Jackets";
@@ -9,6 +11,8 @@ import Shoes from "./pages/Shoes";
 import Headwear from "./pages/Headwear";
 import Accessories from "./pages/Accessories";
 import Other from "./pages/Other";
+import ItemDetail from "./components/ItemDetail"
+
 
 import "./App.css";
 import Sidebar from "./components/Sidebar";
@@ -16,14 +20,20 @@ import AddButton from "./components/add_button";
 
 
 function App () {
+
+  const [sidebarOpen, setSideBarOpen] = useState(false);
+
   return (
     <BrowserRouter>
       <div className="applayout">
-        <Sidebar />
+        <Sidebar  open={sidebarOpen} setOpen={setSideBarOpen} />
         
-        <main>
+        <main className={sidebarOpen ? "shifted" : ""} >
           <Routes>
-            <Route path = "/home" element={<Home />} />
+            <Route path="/" element={<Dashboard />} />
+            <Route path="/dashboard" element={<Dashboard />} />
+            
+            <Route path = "/closet" element={<Closet />} />
             <Route path = "/tshirts" element={<Tshirts />} />
             <Route path = "/hoodies" element={<Hoodies />} />
             <Route path = "/jackets" element={<Jackets />} />
@@ -32,6 +42,7 @@ function App () {
             <Route path = "/headwear" element={<Headwear />} />
             <Route path = "/accessories" element={<Accessories />} />
             <Route path = "/other" element={<Other />} />
+            <Route path = "/item/:item_id" element={<ItemDetail />} />
           </Routes> 
         </main>
       </div>

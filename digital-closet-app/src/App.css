@@ -197,3 +197,14 @@
   font-family: "Inter", sans-serif;
 }
 
+
+main {
+  flex: 1;
+  margin-left: 70px; /* matches the sidebar's collapsed width */
+  min-width: 0;
+  transition: margin-left 0.3s ease;       /* prevents content from overflowing the flex container */
+}
+
+main.shifted {
+  margin-left: 250px;
+}

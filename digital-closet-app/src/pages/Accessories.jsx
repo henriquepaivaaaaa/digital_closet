@@ -1,27 +1,7 @@
-import AddButton from "../components/add_button";
-import AddItemModal from "../components/AddItemModal";
-import { useState } from "react"
+import CategoryPage from "../components/CategoryPage";
 
-
-function Accessories () {
-    
-    const [showModal, setShowModal] = useState(false);
-    
-    return(
-        <>
-            <h1 className="headers">Accessories</h1>
-            <div className="items-grid">
-                <AddButton  onClick={() => setShowModal(true)}/>
-            </div>
-
-            {showModal && (
-                <AddItemModal
-                    onClose={() => setShowModal(false)}
-                />
-            )}
-        </>
-    
-    );
+function Accessories() {
+    return <CategoryPage category="Accessories" />;
 }
 
 export default Accessories;

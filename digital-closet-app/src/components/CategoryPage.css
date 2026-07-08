@@ -1,0 +1,12 @@
+.items-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 15px 25px 40px;
+}
+
+.category_error {
+    margin: 0 25px;
+    font-family: "Inter", sans-serif;
+    color: #B91C1C;
+}

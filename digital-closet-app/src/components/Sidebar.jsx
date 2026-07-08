@@ -1,16 +1,15 @@
 import { Link } from "react-router-dom"
-import { useState } from "react"
 import { GiArmoredPants, GiRunningShoe, GiBandana, GiPoloShirt, GiHoodie, GiMonclerJacket, GiJewelCrown } from "react-icons/gi"
 import { TfiHeadphone } from "react-icons/tfi"
 import { SlArrowLeftCircle } from "react-icons/sl";
 import { SiHomeassistantcommunitystore } from "react-icons/si"
+import { GiClosedDoors } from "react-icons/gi";
 
 
 import "./Sidebar.css"
 
-function Sidebar () {
-    const [open, setOpen] = useState(false);
-    
+function Sidebar({ open, setOpen }) {
+
     return (
         <>
             <nav className={`sidebar ${open ? "open" : ""}`}>
@@ -19,13 +18,18 @@ function Sidebar () {
                     className="logo"
                     onClick={(() => setOpen(!open))}
                 >
-                    LOGO
+                    CLOS1T
 
                 </div>
                 
-                <Link className="side_button" to="/home">
+                <Link className="side_button" to="/dashboard">
                     <SiHomeassistantcommunitystore className="icon" />
-                    <span className="text">Home</span>
+                    <span className="text">Dashboard</span>
+                </Link>
+
+                <Link className="side_button" to="/closet">
+                    <GiClosedDoors className="icon" />
+                    <span className="text">Closet</span>
                 </Link>
                 <Link className="side_button" to="/tshirts">
                     <GiPoloShirt className="icon" />

@@ -1,0 +1,104 @@
+.recentlyAdded{
+
+    margin-top:80px;
+
+}
+
+.recentlyAddedHeader{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    margin-bottom:22px;
+
+}
+
+.recentlyAddedHeader h2{
+
+    font-size:30px;
+    font-weight:700;
+
+}
+
+.recentlyAddedHeader a{
+
+    color:#666;
+    text-decoration:none;
+    font-weight:600;
+
+}
+
+.recentGrid{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:24px;
+
+}
+
+.recentCard{
+
+    text-decoration:none;
+    color:black;
+
+    border:1px solid #ececec;
+
+    border-radius:22px;
+
+    overflow:hidden;
+
+    transition:.25s;
+
+    background:white;
+
+}
+
+.recentCard:hover{
+
+    transform:translateY(-6px);
+
+    box-shadow:0 15px 30px rgba(0,0,0,.08);
+
+}
+
+.recentCard img{
+
+    width:100%;
+    aspect-ratio:1;
+
+    object-fit:cover;
+
+}
+
+.recentInfo{
+
+    padding:18px;
+
+}
+
+.recentInfo h3{
+
+    font-size:18px;
+
+    margin-bottom:8px;
+
+}
+
+.recentInfo p{
+
+    color:#777;
+
+    margin-bottom:12px;
+
+}
+
+.recentInfo span{
+
+    font-weight:700;
+
+    font-size:20px;
+
+}

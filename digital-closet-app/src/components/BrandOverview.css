@@ -1,0 +1,75 @@
+.brandOverview{
+
+    margin-top:80px;
+
+}
+
+.brandOverview h2{
+
+    font-size:32px;
+
+    margin-bottom:25px;
+
+}
+
+.brandGrid{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:22px;
+
+}
+
+.brandCard{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:24px 30px;
+
+    background:white;
+
+    border:1px solid #ececec;
+
+    border-radius:18px;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+.brandCard:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:0 15px 30px rgba(0,0,0,.08);
+
+}
+
+.brandCard h3{
+
+    font-size:22px;
+
+    margin-bottom:8px;
+
+}
+
+.brandCard p{
+
+    color:#777;
+
+}
+
+.brandCard svg{
+
+    font-size:24px;
+
+    color:#666;
+
+}

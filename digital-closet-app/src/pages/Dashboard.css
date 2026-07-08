@@ -1,0 +1,10 @@
+.dashboard{
+    display:flex;
+    flex-direction:column;
+    gap:70px;
+
+    padding-left:60px;
+    padding-right:50px;
+    padding-top:40px;
+    padding-bottom:60px;
+}

@@ -1,0 +1,186 @@
+.dashboardHero{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+
+    gap:60px;
+
+    padding:40px 50px 20px;
+}
+
+/* LEFT */
+
+.dashboardHero_left{
+
+    flex:1;
+
+}
+
+.dashboardGreeting{
+
+    color:#8a8a8a;
+    font-size:20px;
+    font-family:Inter,sans-serif;
+
+}
+
+.dashboardHero h1{
+
+    font-size:64px;
+    line-height:1;
+    margin:20px 0;
+
+    font-family:Inter,sans-serif;
+    font-weight:800;
+
+}
+
+.dashboardSubtitle{
+
+    width:460px;
+
+    color:#666;
+
+    font-size:20px;
+    line-height:1.5;
+
+    font-family:Inter,sans-serif;
+
+}
+
+.dashboardButton{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+
+    width:fit-content;
+
+    text-decoration:none;
+
+    margin-top:40px;
+    padding:16px 28px;
+
+    background:black;
+    color:white;
+
+    border-radius:14px;
+
+    font-weight:600;
+    font-size:17px;
+}
+
+.dashboardButton:hover{
+    background:#222;
+}
+
+/* RIGHT */
+
+.dashboardHero_right{
+
+    flex:1;
+
+}
+
+.dashboardTopBar{
+
+    display:flex;
+    justify-content:flex-end;
+    align-items:center;
+
+    gap:20px;
+
+    margin-bottom:30px;
+
+}
+
+.notificationIcon{
+
+    font-size:28px;
+
+}
+
+.profileCircle{
+
+    width:54px;
+    height:54px;
+
+    border-radius:50%;
+
+    background:#f3f3f3;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-weight:700;
+
+}
+
+.dashboardImageGrid{
+
+    display:grid;
+
+    grid-template-columns:2fr 1.2fr;
+    grid-template-rows:170px 170px;
+
+    gap:16px;
+
+    position:relative;
+
+}
+
+.largeImage{
+
+    grid-row:1 / span 2;
+
+}
+
+.largeImage,
+.smallImage{
+
+    overflow:hidden;
+
+    border-radius:22px;
+
+    background:#f6f6f6;
+
+}
+
+.largeImage img,
+.smallImage img{
+
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+
+}
+
+.floatingImage{
+
+    position:absolute;
+
+    width:150px;
+    height:125px;
+
+    left:190px;
+    bottom:-12px;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    border:4px solid white;
+
+    box-shadow:0 15px 35px rgba(0,0,0,.12);
+
+}
+
+.floatingImage img{
+
+    width:100%;
+    height:100%;
+    object-fit:cover;
+
+}

@@ -1,12 +1,13 @@
-from flask import Flask, redirect, request
+from flask import Flask, redirect, request, jsonify, send_from_directory
 from lib import Item
 from flask_cors import CORS
 from datetime import datetime
 import sys
-from database import add_item_closet, insert_image_item, remove_item_closet, remove_image_item, edit_item_closet, edit_image_item, search_item, get_item, get_item_images, get_all_items, get_category_items, get_all_items_with_images, get_category_items_with_images
+from database import get_recent_activity, get_collection_insights, get_connection, add_item_closet, insert_image_item, remove_item_closet, remove_image_item, edit_item_closet, edit_image_item, search_item, get_item, get_item_images, get_all_items, get_category_items, get_all_items_with_images, get_category_items_with_images, get_dashboard_stats, get_recent_items, get_brand_counts, get_brand_items, get_most_expensive_item, get_favorite_brand, get_newest_purchase, get_oldest_purchase
 import os
 import uuid
 import re
+
 
 app = Flask(__name__)
 CORS(app)
@@ -26,15 +27,15 @@ def get_items():
 @app.route("/item", methods = ["POST"])
 def add_item():
     try:
-        #category, name, purchase_price, purhcased_date
         CATEGORIES = ["Shoes", "Hoodies/Sweaters", "T-shirts", "Jackets", "Pants/Shorts", "Headwear", "Accessories", "Other"]
 
         category = request.form.get("category")
         name = request.form.get("name")
+        brand = request.form.get("brand")
+        size = request.form.get("size")
         purchase_price = request.form.get("purchase_price")
         purchased_date = request.form.get("purchased_date")
-        images = request.files.getlist("images") #recebo lista de imagens, através de um ciclo for guardo as numa pasta local
-        #depois dou append desses image paths para uma lista e faço insert_image_item
+        images = request.files.getlist("images")
         
         if category not in CATEGORIES:
             raise ValueError("Incorrect category")
@@ -51,16 +52,14 @@ def add_item():
         except (TypeError, ValueError):
             raise ValueError("Invalid purchased date!")
         
-        item = Item(category, name, purchase_price, purchased_date)
+        item = Item(category, name, brand, size, purchase_price, purchased_date)
         
         item_id = add_item_closet(item)
         
         for i in images:
-            
             filename = f"{uuid.uuid4()}_{i.filename}"
             im_path = os.path.join("items_images", filename)
             i.save(im_path)
-            
             insert_image_item(item_id, im_path)
 
         return {"message": "Item added successfuly!"}
@@ -68,7 +67,7 @@ def add_item():
     except Exception as e:
         return f"Could not insert item due to Error : {e}", 400
 
- #Remove item
+#Remove item
 @app.route("/item/<item_id>", methods = ["DELETE"])
 def delete_item(item_id):
     try:
@@ -82,14 +81,15 @@ def delete_item(item_id):
 @app.route("/item/<item_id>", methods = ["PUT"])
 def edit_item(item_id):
     try:
-        
         CATEGORIES = ["Shoes", "Hoodies/Sweaters", "T-shirts", "Jackets", "Pants/Shorts", "Headwear", "Accessories", "Other"]
 
         category = request.form.get("category")
         name = request.form.get("name")
+        brand = request.form.get("brand")
+        size = request.form.get("size")
         purchase_price = request.form.get("purchase_price")
         purchased_date = request.form.get("purchased_date")
-        updated_item = Item(category, name, purchase_price, purchased_date)
+        updated_item = Item(category, name, brand, size, purchase_price, purchased_date)
     
         if category not in CATEGORIES:
             raise ValueError("Incorrect category")
@@ -106,7 +106,6 @@ def edit_item(item_id):
             datetime.strptime(purchased_date, "%d/%m/%Y")
         except (TypeError, ValueError):
             raise ValueError("Invalid purchased date!")
-
         
         edit_item_closet(item_id, updated_item)
 
@@ -116,7 +115,7 @@ def edit_item(item_id):
         return f"Error: {e}", 400
 
 #Select items from a specific category
-@app.route("/category/<category>")
+@app.route("/category/<path:category>")
 def category_item(category):
     try:
         items = get_category_items_with_images(category)
@@ -125,8 +124,6 @@ def category_item(category):
     
     except Exception as e:
         return f"Error {e}", 400
-
-
 
 #Select single item to see details
 @app.route("/item/<item_id>")
@@ -139,8 +136,6 @@ def item_details(item_id):
     
     except Exception as e:
         return f"Error: {e}", 400
-
-
 
 #Add image
 @app.route("/item/<item_id>/image", methods = ["POST"])
@@ -155,7 +150,6 @@ def add_image(item_id):
         im_path = os.path.join("items_images", filename)
 
         im.save(im_path)
-        
         insert_image_item(item_id, im_path)
 
         return {"message": "Image added!"}
@@ -163,15 +157,142 @@ def add_image(item_id):
     except Exception as e:
         return f"Error: {e}", 400
 
-
 #delete image
 @app.route("/image/<image_id>", methods = ["DELETE"])
 def image_erase(image_id):
     try:
-        
         remove_image_item(image_id)
         return {"message": "Image deleted!"}
     
     except Exception as e:
         return f"Error: {e}", 400
+
+#serve saved item images
+@app.route("/items_images/<path:filename>")
+def serve_item_image(filename):
+    return send_from_directory("items_images", filename)
+
+
+@app.get("/recent")
+def recent_items():
+
+    items = get_recent_items()
+
+    return jsonify({
+        "items": [dict(item) for item in items]
+    })
+
+
+@app.get("/brands")
+def brands():
+
+    brands = get_brand_counts()
+
+    return jsonify({
+        "brands": [dict(row) for row in brands]
+    })
+
+
+@app.get("/brand/<brand>")
+def brand_items(brand):
+
+    items = get_brand_items(brand)
+
+    return jsonify({
+        "items": [dict(item) for item in items]
+    })
+
+@app.route("/dashboard/stats")
+def dashboard_stats():
+    try:
+        return get_dashboard_stats()
+
+    except Exception as e:
+        return f"Error: {e}", 400
     
+@app.route("/dashboard/recent")
+def dashboard_recent():
+
+    try:
+
+        items = get_recent_items()
+
+        return {
+
+            "items": [dict(item) for item in items]
+
+        }
+
+    except Exception as e:
+
+        return {"error": str(e)}, 400
+    
+
+@app.route("/dashboard/brands")
+def dashboard_brands():
+
+    try:
+
+        brands = get_brand_counts()
+
+        return {
+
+            "brands": [dict(brand) for brand in brands]
+
+        }
+
+    except Exception as e:
+
+        return {"error": str(e)}, 400
+
+
+@app.route("/dashboard/insights")
+def dashboard_insights():
+
+    try:
+
+        insights = get_collection_insights()
+
+        return {
+
+            "most_expensive":
+                dict(insights["most_expensive"])
+                if insights["most_expensive"]
+                else None,
+
+            "favorite_brand":
+                dict(insights["favorite_brand"])
+                if insights["favorite_brand"]
+                else None,
+
+            "newest_purchase":
+                dict(insights["newest_purchase"])
+                if insights["newest_purchase"]
+                else None,
+
+            "oldest_purchase":
+                dict(insights["oldest_purchase"])
+                if insights["oldest_purchase"]
+                else None
+
+        }
+
+    except Exception as e:
+
+        return {"error": str(e)}, 400
+    
+
+@app.route("/dashboard/activity")
+def dashboard_activity():
+
+    try:
+
+        return {
+
+            "activity": get_recent_activity()
+
+        }
+
+    except Exception as e:
+
+        return {"error": str(e)}, 400

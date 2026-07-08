@@ -1,28 +1,7 @@
-import AddButton from "../components/add_button";
-import AddItemModal from "../components/AddItemModal"
-import { useState } from "react"
-
+import CategoryPage from "../components/CategoryPage";
 
 function Hoodies() {
-    
-    const [showModel, setShowModal] = useState(false);
-    
-    return(
-        <>
-            <h1 className="headers">Hoodies/Sweaters</h1>
-            <div className="items-grid">
-                <AddButton onClick={() => setShowModal(true)}/>
-            </div>
-            
-            {showModel && (
-                <AddItemModal
-                    onClose={() => setShowModal(false)}
-                />
-            )}
-
-        </>
-    );
-
+    return <CategoryPage category="Hoodies/Sweaters" />;
 }
 
 export default Hoodies;
